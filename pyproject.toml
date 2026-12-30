@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtube-safe-mcp"
+version = "1.0.0"
+description = "Safety-first YouTube MCP for any creator: read-only analytics, private-only uploads, no publish/delete/comment-write tools."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# Exact pins; full transitive lock in requirements.lock.txt
+dependencies = [
+    "mcp==2.4.1",
+    "google-api-python-client==2.204.1",
+    "google-auth-oauthlib==1.6.0",
+    "tzdata==2026.6",
+]
+
+[project.scripts]
+youtube-safe-mcp = "youtube_safe_mcp.server:main"
+youtube-safe-auth = "youtube_safe_mcp.auth_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["youtube_safe_mcp"]

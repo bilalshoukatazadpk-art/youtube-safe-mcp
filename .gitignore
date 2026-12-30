@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+client_secret.json
+token.json
+*.muse-github-snapshot-sync.json
+uploaded.json
